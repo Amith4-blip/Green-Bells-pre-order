@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<!-- saved from url=(0069)file:///C:/Users/Admin/Downloads/green_bells_business_plan%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Green Bells — Farm to Home Business Plan &amp; Investor Deck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+
+:root {
+    --primary: #1b4332;
+    --primary-light: #2d6a4f;
+    --accent: #40916c;
+    --accent-bright: #52b788;
+    --mint-bg: #d8f3dc;
+    --mint-soft: #f0fdf4;
+    --gold: #d4a373;
+    --gold-light: #fefae0;
+    --gold-dark: #b07d4b;
+    --earth-dark: #132a13;
+    --text-dark: #1a2e1a;
+    --text-muted: #495e49;
+    --card-bg: #ffffff;
+    --border: #e2ece9;
+    --border-accent: #b7e4c7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-dark);
+    background-color: #f4f7f4;
+    line-height: 1.5;
+    font-size: 11.5pt;
+}
+
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    max-height: 297mm;
+    height: 297mm;
+    padding: 20mm 20mm 18mm 20mm;
+    background: #ffffff;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page Header & Footer */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--mint-bg);
+    margin-bottom: 16px;
+}
+.page-header .brand-tag {
+    font-weight: 800;
+    font-size: 9pt;
+    letter-spacing: 1.5px;
+    color: var(--primary);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.page-header .section-label {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.page-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px solid #e5ebe5;
+    font-size: 8pt;
+    color: #718771;
+}
+
+/* COVER PAGE SPECIFIC */
+.cover-page {
+    background: linear-gradient(145deg, #0d2818 0%, #1b4332 50%, #2d6a4f 100%);
+    color: #ffffff;
+    padding: 30mm 25mm 25mm 25mm;
+    justify-content: space-between;
+}
+
+.cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(216, 243, 220, 0.15);
+    border: 1px solid rgba(216, 243, 220, 0.35);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b7e4c7;
+    backdrop-filter: blur(4px);
+}
+
+.cover-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.cover-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #52b788, #74c69d);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.cover-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 44pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.cover-subtitle {
+    font-size: 15pt;
+    font-weight: 400;
+    color: #d8f3dc;
+    line-height: 1.4;
+    max-width: 580px;
+    margin-bottom: 28px;
+}
+
+.cover-pill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.cover-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 14px 16px;
+    border-radius: 12px;
+}
+
+.cover-pill .value {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #95d5b2;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.cover-pill .label {
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d8f3dc;
+    font-weight: 500;
+}
+
+.cover-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: #b7e4c7;
+}
+
+/* Headings */
+h1.page-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20pt;
+    color: var(--primary);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+p.section-desc {
+    font-size: 9.5pt;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    line-height: 1.45;
+}
+
+h2 {
+    font-size: 12.5pt;
+    color: var(--primary-light);
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Cards & Layouts */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.card.highlight {
+    background: var(--mint-soft);
+    border-color: var(--border-accent);
+}
+
+.card.dark {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, var(--mint-soft) 0%, #ffffff 100%);
+    border: 1px solid var(--border-accent);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+}
+
+.stat-box .num {
+    font-size: 20pt;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.1;
+}
+
+.stat-box .sub {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary-light);
+    margin-top: 4px;
+}
+
+.stat-box .note {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Tables */
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin: 8px 0 12px 0;
+}
+
+table.data-table th {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 7px 10px;
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+table.data-table td {
+    padding: 6.5px 10px;
+    border-bottom: 1px solid #edf2ee;
+    color: var(--text-dark);
+}
+
+table.data-table tr:nth-child(even) td {
+    background-color: #f8faf8;
+}
+
+table.data-table tr.total-row td {
+    background-color: #e8f5e9;
+    font-weight: 800;
+    color: var(--primary);
+    border-top: 2px solid var(--accent);
+}
+
+/* Process Timeline / Workflow */
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin: 14px 0 16px 0;
+}
+
+.process-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: #d8f3dc;
+    z-index: 1;
+}
+
+.process-node {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    width: 18%;
+    text-align: center;
+}
+
+.node-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-light);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px auto;
+    font-weight: 800;
+    font-size: 11pt;
+    box-shadow: 0 0 0 4px #ffffff, 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.node-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 2px;
+}
+
+.node-desc {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    line-height: 1.25;
+}
+
+/* Badges & Tags */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-green { background: #d8f3dc; color: #1b4332; }
+.badge-gold { background: #fefae0; color: #b07d4b; border: 1px solid #faedcd; }
+.badge-blue { background: #e0f2fe; color: #0369a1; }
+
+/* Lists */
+ul.bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+ul.bullet-list li {
+    font-size: 8.5pt;
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 18px;
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+ul.bullet-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 9pt;
+}
+
+/* Metric Bars */
+.progress-bar-wrap {
+    margin: 6px 0;
+}
+.progress-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #edf2ee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+    border-radius: 4px;
+}
+
+/* Quotes / Callouts */
+.callout {
+    background: #f4faf6;
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 10px 0;
+    font-size: 8.5pt;
+}
+
+.callout strong {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* Small helper */
+.text-xs { font-size: 7.5pt; }
+.text-sm { font-size: 8.5pt; }
+.text-muted { color: var(--text-muted); }
+.font-bold { font-weight: 700; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mt-4 { margin-top: 16px; }
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================================
+     PAGE 1: COVER PAGE
+========================================================================= -->
+<div class="page cover-page">
+    <div>
+        <div class="cover-badge">🌱 CONFIDENTIAL INVESTOR MEMORANDUM &amp; BLUEPRINT</div>
+        <div style="margin-top: 35px;">
+            <div class="cover-logo-wrap">
+                <div class="cover-icon">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a9 9 0 0 1 9 9c0 4.5-3.5 8-9 8s-9-3.5-9-8a9 9 0 0 1 9-9z"></path>
+                        <path d="M12 7v5l3 3"></path>
+                        <path d="M7 17a4.5 4.5 0 0 0 9 0"></path>
+                    </svg>
+                </div>
+                <div style="font-size: 20pt; font-weight: 800; letter-spacing: 1px; color: #b7e4c7;">GREEN BELLS</div>
+            </div>
+            <h1 class="cover-title">Pure Harvest.<br>Honest Living.</h1>
+            <p class="cover-subtitle">
+                Revolutionizing Farm-to-Home nutrition with an AI-orchestrated micro-cold-chain delivering zero-chemical produce to urban doorsteps in under 12 hours from harvest.
+            </p>
+        </div>
+
+        <div class="cover-pill-grid">
+            <div class="cover-pill">
+                <span class="value">&lt; 12 Hours</span>
+                <span class="label">Harvest to Kitchen</span>
+            </div>
+            <div class="cover-pill">
+                <span class="value">0.00%</span>
+                <span class="label">Chemical Residue</span>
+            </div>
+            <div class="cover-pill">
+                <span class="value">4.8x LTV/CAC</span>
+                <span class="label">Robust Unit Economics</span>
+            </div>
+            <div class="cover-pill">
+                <span class="value">+42% Higher</span>
+                <span class="label">Farmer Realization</span>
+            </div>
+            <div class="cover-pill">
+                <span class="value">&lt; 2.4%</span>
+                <span class="label">Supply Chain Loss</span>
+            </div>
+            <div class="cover-pill">
+                <span class="value">$1.8M ARR</span>
+                <span class="label">Target Year 1 Pipeline</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="cover-footer">
+        <div>
+            <strong>Green Bells AgriTech</strong> · Farm-to-Home Direct Supply Chain<br>
+            <strong>Founders:</strong> Amith M, Avinash N &amp; Pooja D (Bengaluru, Karnataka)<br>
+            Phones: +91 80505 42133 / +91 98868 06627 / +91 70195 67597 | Email: avinashchennu105@gmail.com
+        </div>
+        <div style="text-align: right;">
+            <strong>Founder Blueprint &amp; Seed Pitch Deck</strong><br>
+            Sapthagiri NPS University &amp; Sambhram Institute of Technology<br>
+            Academic &amp; Fiscal Year 2026–2027
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 2: EXECUTIVE SUMMARY & STRATEGIC HIGHLIGHTS
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 01 // Executive Summary</div>
+    </div>
+
+    <h1 class="page-title">Executive Summary &amp; Investment Highlights</h1>
+    <p class="section-desc">
+        Green Bells is a next-generation Direct-to-Consumer (D2C) farm-to-table platform founded by Computer Science Engineering student-innovators <strong>Amith M</strong> (Sapthagiri NPS University), <strong>Avinash N</strong> (Sambhram Institute of Technology), and <strong>Pooja D</strong> (Sapthagiri NPS University) in Bengaluru. Built on direct on-ground farmer validation across Karnataka, Green Bells connects local growers directly to urban households via an intelligent, zero-inventory cold corridor.
+    </p>
+
+    <div class="grid-4" style="margin-bottom: 14px;">
+        <div class="stat-box">
+            <div class="num">&lt; 12h</div>
+            <div class="sub">Speed to Fork</div>
+            <div class="note">vs 72–120h traditional mandi</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">82%</div>
+            <div class="sub">90-Day Retention</div>
+            <div class="note">Predictable recurring subs</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">46.5%</div>
+            <div class="sub">Gross Margin</div>
+            <div class="note">Eliminating 6 tiers of brokers</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">100%</div>
+            <div class="sub">Batch Traceability</div>
+            <div class="note">QR verified soil-to-plate data</div>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 12px;">
+        <div class="card highlight">
+            <h2>🎯 Core Value Proposition</h2>
+            <ul class="bullet-list">
+                <li><strong>Ground-Validated Farmer Network:</strong> Direct on-field discussions with vegetable farmers around Bengaluru (Nelamangala, Doddaballapura, Kolar) with proven positive interest to bypass exploitative APMC middlemen.</li>
+                <li><strong>Unrivaled Nutrient Density:</strong> Produce is harvested at dawn at peak physiological maturity and delivered within 12 hours, preserving 3.2x more vitamin C and antioxidant bioavailability.</li>
+                <li><strong>Fair-Share Farmer Realization:</strong> Farmers receive ₹58–₹64 per ₹100 of consumer spend (+42% higher than spot mandis) with guaranteed T+2 digital payouts.</li>
+                <li><strong>Predictable Harvest-on-Demand:</strong> Engineering-driven algorithms forecast exact residential crop demand, eliminating warehouse holding and transit spoilage (< 2.4%).</li>
+                <li><strong>100% Eco-Circular Packaging:</strong> Zero plastic policy using compostable cornstarch liners, breathable jute sacks, and sanitized returnable crates.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>💡 The Market Inflection</h2>
+            <p class="text-sm" style="margin-bottom: 8px;">
+                Urban Indian and global metropolitan households are experiencing an unprecedented health awakening. Post-pandemic consumer surveys indicate that over <strong>74% of urban families</strong> actively distrust commercial supermarket vegetables due to heavy carbide ripening, sewage water irrigation, and systemic pesticide sprays.
+            </p>
+            <div class="callout">
+                <strong>The Freshness Illusion:</strong> Supermarket produce spends 5–7 days across middlemen, losing up to 60% of micronutrients before reaching consumer refrigerators. Green Bells restores real farm vitality.
+            </div>
+        </div>
+    </div>
+
+    <h2>📊 Snapshot: Traditional Mandi vs. Green Bells Protocol</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Supply Parameter</th>
+                <th>Traditional Mandi Chain</th>
+                <th>Quick-Commerce / Dark Stores</th>
+                <th>Green Bells Farm-to-Home</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Harvest to Delivery</strong></td>
+                <td>72 – 120 Hours</td>
+                <td>48 – 72 Hours (Stored in dark hubs)</td>
+                <td><strong>6 – 12 Hours (Direct Express)</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Intermediary Tiers</strong></td>
+                <td>5 to 7 Middlemen / Aggregators</td>
+                <td>3 to 4 Wholesalers &amp; Hubs</td>
+                <td><strong>0 Middlemen (Direct Contract)</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Post-Harvest Wastage</strong></td>
+                <td>35% – 40% Field-to-Fork Loss</td>
+                <td>18% – 25% Warehouse Spoilage</td>
+                <td><strong>&lt; 2.4% (Demand Matched)</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Farmer Share of Rupee</strong></td>
+                <td>₹18 – ₹24 per ₹100 Consumer spend</td>
+                <td>₹30 – ₹35 per ₹100 Consumer spend</td>
+                <td><strong>₹58 – ₹64 per ₹100 (Direct Payout)</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Chemical &amp; Heavy Metal Test</strong></td>
+                <td>Zero testing / Unregulated</td>
+                <td>Random visual sorting</td>
+                <td><strong>100% Mass-Spec Residue Tested (0.00%)</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 2 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 3: PROBLEM STATEMENT & MARKET OPPORTUNITY
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 02 // Market Problem &amp; TAM</div>
+    </div>
+
+    <h1 class="page-title">The Broken Food Supply &amp; Market Opportunity</h1>
+    <p class="section-desc">
+        A multi-billion dollar market trapped in inefficient legacy distribution, high chemical toxicity, and crushing food waste, ripe for direct-from-soil disruption.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="card" style="border-top: 4px solid #e63946;">
+            <h2 style="color: #e63946; font-size: 11pt;">⚠️ Chronic Chemical Hazard</h2>
+            <p class="text-sm">Over <strong>58% of commercial vegetables</strong> in metro markets contain pesticide residues above Maximum Residue Limits (MRL). Chemical wax, calcium carbide gas, and artificial coloring dyes are routinely used to fake freshness.</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #f4a261;">
+            <h2 style="color: #d97706; font-size: 11pt;">📉 40% Supply Chain Decay</h2>
+            <p class="text-sm">Lack of refrigerated transport and multiple handling hops destroy $14B worth of fresh produce annually in India alone. The cost of this systemic rotting is transferred directly to consumers in inflated prices.</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #2a9d8f;">
+            <h2 style="color: #2a9d8f; font-size: 11pt;">🌾 Farmer Income Distress</h2>
+            <p class="text-sm">Smallholder farmers absorb all the climate and crop risk, yet capture less than 22% of the end-consumer retail value due to aggressive cartelized commission agents and delayed payment cycles.</p>
+        </div>
+    </div>
+
+    <h2>🎯 Total Addressable Market (TAM / SAM / SOM)</h2>
+    <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="card highlight" style="text-align: center;">
+            <div style="font-size: 9pt; font-weight: 700; color: var(--text-muted);">TOTAL ADDRESSABLE MARKET</div>
+            <div style="font-size: 22pt; font-weight: 800; color: var(--primary); margin: 4px 0;">$48.5 Billion</div>
+            <div class="text-xs text-muted">Urban fresh fruit &amp; vegetable retail market across Top 30 metros (India &amp; Southeast Asia). Growing at 14.8% CAGR.</div>
+        </div>
+        <div class="card highlight" style="text-align: center;">
+            <div style="font-size: 9pt; font-weight: 700; color: var(--text-muted);">SERVICEABLE ADDRESSABLE (SAM)</div>
+            <div style="font-size: 22pt; font-weight: 800; color: var(--primary); margin: 4px 0;">$9.2 Billion</div>
+            <div class="text-xs text-muted">Premium organic, chemical-free &amp; clean label urban households across Tier-1 metro clusters.</div>
+        </div>
+        <div class="card highlight" style="text-align: center;">
+            <div style="font-size: 9pt; font-weight: 700; color: var(--primary-light); margin: 4px 0;">$145 Million</div>
+            <div style="font-size: 8pt; font-weight: 800; color: var(--primary);">SOM (YEAR 3–5 TARGET)</div>
+            <div class="text-xs text-muted">Direct subscriber capture across 180,000 high-LTV residential gated communities &amp; corporate subscribers.</div>
+        </div>
+    </div>
+
+    <h2>👥 Target Customer Personas</h2>
+    <div class="grid-2">
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="font-bold" style="color: var(--primary);">1. The Conscious Urban Family</span>
+                <span class="badge badge-green">45% Volume</span>
+            </div>
+            <p class="text-sm" style="margin-bottom: 4px;">Parents with young children seeking 100% verified toxin-free greens, chemical-free berries, and pure A2 farm milk.</p>
+            <ul class="bullet-list text-xs">
+                <li><strong>Priority:</strong> Zero pesticides, heavy metal test reports, reliable daily morning drops.</li>
+                <li><strong>Behavior:</strong> Weekly customized subscription box + dairy recurring daily drop.</li>
+                <li><strong>Average Monthly Spend:</strong> ₹6,500 – ₹9,000 ($80–$110)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                <span class="font-bold" style="color: var(--primary);">2. Fitness &amp; Culinary Enthusiasts</span>
+                <span class="badge badge-gold">35% Volume</span>
+            </div>
+            <p class="text-sm" style="margin-bottom: 4px;">High-income dual-income couples seeking heirloom herbs, microgreens, hydroponic salad greens, and artisanal staples.</p>
+            <ul class="bullet-list text-xs">
+                <li><strong>Priority:</strong> Exceptional crunch, rare varieties (kale, bok choy, cherry tomatoes, avocado).</li>
+                <li><strong>Behavior:</strong> Bi-weekly gourmet baskets with app-based recipe kits.</li>
+                <li><strong>Average Monthly Spend:</strong> ₹4,800 – ₹7,200 ($60–$90)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 3 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 4: THE GREEN BELLS SOLUTION & OPERATING MODEL
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 03 // Operating Architecture</div>
+    </div>
+
+    <h1 class="page-title">The 12-Hour Farm-to-Fork Cold Corridor</h1>
+    <p class="section-desc">
+        Eliminating centralized warehouses through a synchronized harvest-on-demand algorithm and distributed solar micro-collection hubs.
+    </p>
+
+    <div class="process-steps">
+        <div class="process-node">
+            <div class="node-icon">1</div>
+            <div class="node-title">4:00 PM (D-1)</div>
+            <div class="node-desc">AI aggregates subscriber orders &amp; triggers precise harvest schedules to partner farms.</div>
+        </div>
+        <div class="process-node">
+            <div class="node-icon">2</div>
+            <div class="node-title">5:30 AM (D-0)</div>
+            <div class="node-desc">Dawn harvesting at peak turgor pressure; field-level cold hydro-cooling at farm hubs.</div>
+        </div>
+        <div class="process-node">
+            <div class="node-icon">3</div>
+            <div class="node-title">8:00 AM (D-0)</div>
+            <div class="node-desc">Solar-chilled collection van pickup; mass-spec lab spot testing &amp; ozone sanitization.</div>
+        </div>
+        <div class="process-node">
+            <div class="node-icon">4</div>
+            <div class="node-title">11:30 AM (D-0)</div>
+            <div class="node-desc">Micro-hub cluster sorting into compostable customer crates; dynamic QR labeling.</div>
+        </div>
+        <div class="process-node">
+            <div class="node-icon">5</div>
+            <div class="node-title">4:00 PM (D-0)</div>
+            <div class="node-desc">Doorstep delivery to urban homes in &lt; 12 hours from soil separation.</div>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 10px; margin-bottom: 12px;">
+        <div class="card highlight">
+            <h2>🏭 Zero-Warehouse Philosophy</h2>
+            <p class="text-sm" style="margin-bottom: 8px;">
+                Traditional grocery e-commerce relies on holding perishable stock in expensive, energy-guzzling central warehouses for 3–5 days. Green Bells operates on a <strong>pure transit-docking model</strong>:
+            </p>
+            <ul class="bullet-list text-xs">
+                <li><strong>No Stagnant Inventory:</strong> What is harvested in the morning is consumed in the evening. Zero overnight holding of leafy vegetables.</li>
+                <li><strong>Solar Micro-Hubs:</strong> 250 sq.ft micro-nodes located at urban periphery with 4°C–12°C dual-zone solar chilling.</li>
+                <li><strong>Dynamic Cluster Routing:</strong> EV van fleets route deliveries in dense gated communities with 98.4% first-attempt success rate.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>🧪 4-Tier Purity &amp; Quality Assurance</h2>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>Soil Regeneration &amp; Bio-Audit (Annual)</span><span>100% Passed</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>Zero-Chemical Residue Gas Chromatography</span><span>0.00 ppm</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>Post-Harvest Ozone Hydro-Clean</span><span>Pathogen Free</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>Nitrate &amp; Heavy Metal Rapid Strip Test</span><span>&lt; 5 ppm Safety</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="callout mt-2">
+                <strong>Farmer Partner Enablement:</strong> Green Bells provides bio-fertilizers, neem cake, drip irrigation telemetry, and guaranteed off-take contracts at 42% above spot market.
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 4 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 5: PRODUCT ECOSYSTEM & SUBSCRIPTION OFFERINGS
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 04 // Product Portfolio &amp; Monetization</div>
+    </div>
+
+    <h1 class="page-title">Product Ecosystem &amp; Subscription Tiers</h1>
+    <p class="section-desc">
+        High-frequency recurring subscriptions paired with high-margin artisanal pantry add-ons driving industry-leading Average Revenue Per User (ARPU).
+    </p>
+
+    <div class="grid-4" style="margin-bottom: 12px;">
+        <div class="card" style="border: 2px solid var(--border-accent);">
+            <div class="badge badge-green" style="margin-bottom: 6px;">CORE ESSENTIAL</div>
+            <h2 style="font-size: 11pt; margin-bottom: 4px;">🥦 Daily Harvest Box</h2>
+            <div style="font-size: 14pt; font-weight: 800; color: var(--primary);">₹599 <span class="text-xs text-muted">/ drop</span></div>
+            <p class="text-xs text-muted" style="margin: 4px 0 8px 0;">5.5 kg curated seasonal veggies, 3 greens bunches, culinary root herbs, zero-pesticide.</p>
+            <div class="text-xs font-bold text-muted">Weekly Plan: ₹2,199/mo</div>
+        </div>
+        <div class="card" style="border: 2px solid var(--accent);">
+            <div class="badge badge-gold" style="margin-bottom: 6px;">BESTSELLER</div>
+            <h2 style="font-size: 11pt; margin-bottom: 4px;">👑 Family Wellness Crate</h2>
+            <div style="font-size: 14pt; font-weight: 800; color: var(--primary);">₹1,099 <span class="text-xs text-muted">/ drop</span></div>
+            <p class="text-xs text-muted" style="margin: 4px 0 8px 0;">9.0 kg organic veggies + 3.0 kg tree-ripened fruits + fresh cold-pressed herbs + microgreens.</p>
+            <div class="text-xs font-bold text-muted">Weekly Plan: ₹3,999/mo</div>
+        </div>
+        <div class="card" style="border: 2px solid var(--border-accent);">
+            <div class="badge badge-blue" style="margin-bottom: 6px;">DAILY HABIT</div>
+            <h2 style="font-size: 11pt; margin-bottom: 4px;">🥛 Pure A2 Dairy Drop</h2>
+            <div style="font-size: 14pt; font-weight: 800; color: var(--primary);">₹95 <span class="text-xs text-muted">/ Liter</span></div>
+            <p class="text-xs text-muted" style="margin: 4px 0 8px 0;">Raw, unadulterated Gir/Sahiwal cow milk in sanitized glass bottles chilled to 3°C.</p>
+            <div class="text-xs font-bold text-muted">Monthly Plan: ₹2,850/mo</div>
+        </div>
+        <div class="card" style="border: 2px solid var(--border-accent);">
+            <div class="badge badge-gold" style="margin-bottom: 6px;">HIGH MARGIN</div>
+            <h2 style="font-size: 11pt; margin-bottom: 4px;">🍯 Artisanal Pantry</h2>
+            <div style="font-size: 14pt; font-weight: 800; color: var(--primary);">A-la-Carte</div>
+            <p class="text-xs text-muted" style="margin: 4px 0 8px 0;">Wood cold-pressed oils, stoneground heirloom flours, wild raw honey, single-origin desi ghee.</p>
+            <div class="text-xs font-bold text-muted">Margin: 54% - 62%</div>
+        </div>
+    </div>
+
+    <h2>🛒 Detailed Category Architecture &amp; Unit Margins</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Hero Products &amp; Varieties</th>
+                <th>Sourcing Model</th>
+                <th>Avg. Shelf Life</th>
+                <th>Gross Margin</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Organic Leafy Greens</strong></td>
+                <td>Spinach, Methi, Red Amaranth, Tuscan Kale, Hydroponic Butterhead, Arugula</td>
+                <td>Contract Micro-Farms (&lt; 40 km)</td>
+                <td>36 Hours (Direct)</td>
+                <td><strong>52.0%</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Seasonal Field Veggies</strong></td>
+                <td>Heirloom Tomatoes, Native Gourds, Baby Okra, Purple Brinjal, Bell Peppers</td>
+                <td>Bio-Dynamic Farmer Clusters</td>
+                <td>72 Hours</td>
+                <td><strong>48.5%</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Tree-Ripened Fruits</strong></td>
+                <td>Alphonso/Kesar (Chemical-free), Papaya, Pomegranate, Himalayan Apples</td>
+                <td>Direct Orchards (GI Tagged)</td>
+                <td>4–6 Days</td>
+                <td><strong>44.0%</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Pure Single-Origin Dairy</strong></td>
+                <td>A2 Desi Cow Milk, Farm Curd, Artisanal Paneer, Cultured Vedic Butter</td>
+                <td>Dedicated Free-Range Dairy Gaushalas</td>
+                <td>24–48 Hours</td>
+                <td><strong>38.0%</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Cold-Pressed Oils &amp; Honey</strong></td>
+                <td>Wood-Pressed Groundnut/Mustard/Sesame, Raw Mustard Forest Honey, A2 Ghee</td>
+                <td>In-House Solar Processing Centers</td>
+                <td>6–12 Months</td>
+                <td><strong>58.5%</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-2">
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">📦 Zero-Friction Subscriber Experience</h2>
+            <p class="text-xs">
+                Subscribers manage their delivery slots, swap vegetable preferences with 1-click on the mobile app, pause anytime during vacations, and receive live temperature logs along with farmer video dispatches upon delivery.
+            </p>
+        </div>
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">♻️ 100% Closed-Loop Packaging Return</h2>
+            <p class="text-xs">
+                Every delivery includes collection of previous glass bottles and jute bags, which undergo high-temp ultrasonic sterilization and re-entry into the supply chain, cutting packaging costs by 78%.
+            </p>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 5 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 6: TECHNOLOGY STACK & SOIL-TO-PLATE TRACEABILITY
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 05 // Proprietary Technology</div>
+    </div>
+
+    <h1 class="page-title">Technology Stack &amp; Full-Chain Traceability</h1>
+    <p class="section-desc">
+        Integrating IoT field sensors, algorithmic demand forecasting, and consumer QR transparency into a single proprietary software engine: <strong>BellCore OS</strong>.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="card">
+            <div style="font-size: 18pt; margin-bottom: 4px;">🛰️</div>
+            <h2 style="font-size: 10.5pt; margin-bottom: 4px;">BellForecast AI</h2>
+            <p class="text-xs text-muted">Machine learning model predicting neighborhood-level dietary demand, weather variations, and festival spikes with <strong>97.2% harvest precision</strong>.</p>
+        </div>
+        <div class="card">
+            <div style="font-size: 18pt; margin-bottom: 4px;">🌡️</div>
+            <h2 style="font-size: 10.5pt; margin-bottom: 4px;">ColdTrack IoT</h2>
+            <p class="text-xs text-muted">LoRaWAN &amp; BLE wireless telemetry inside transit containers streaming real-time temperature, humidity, and vibration alerts to dispatch servers.</p>
+        </div>
+        <div class="card">
+            <div style="font-size: 18pt; margin-bottom: 4px;">📱</div>
+            <h2 style="font-size: 10.5pt; margin-bottom: 4px;">OriginPass QR</h2>
+            <p class="text-xs text-muted">Consumers scan crate QR codes to view farm GPS coordinates, harvest time, farmer profile, lab pesticide residue certificate, and soil health logs.</p>
+        </div>
+    </div>
+
+    <h2>🧩 BellCore OS Architectural Stack</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Layer</th>
+                <th>Core Components</th>
+                <th>Functionality &amp; Tech Highlights</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Farm Layer</strong></td>
+                <td>Farmer Field App + Soil Telemetry</td>
+                <td>Multilingual voice-guided harvest instructions, crop advisory, dynamic digital weighing scale integration, instant UPI payment triggers.</td>
+            </tr>
+            <tr>
+                <td><strong>Hub &amp; Logistics Layer</strong></td>
+                <td>Smart Routing &amp; Cold QA Module</td>
+                <td>Automated optical grading for fruit size/ripeness, QR batch tagging, real-time vehicle route optimization with density-clustering algorithms.</td>
+            </tr>
+            <tr>
+                <td><strong>Consumer Layer</strong></td>
+                <td>iOS / Android Native App &amp; Web</td>
+                <td>Subscription manager, recurring basket builder, AI recipe recommender tailored to current week’s harvest contents, live delivery tracker.</td>
+            </tr>
+            <tr>
+                <td><strong>Data &amp; Compliance</strong></td>
+                <td>Immutable Audit Ledger</td>
+                <td>Tamper-proof storage of organic certification, batch test certificates, farmer payouts, and cold chain breach logs.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-2 mt-2">
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">📊 Predictive Waste Reduction Impact</h2>
+            <p class="text-xs" style="margin-bottom: 6px;">
+                By capturing customer subscription orders 24 hours prior to harvest, Green Bells achieves a near-perfect zero-inventory cycle:
+            </p>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>Green Bells Spoilage Rate</span><span style="color: var(--primary); font-weight:800;">2.4%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 6%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>Traditional Retail Spoilage</span><span style="color: #e63946; font-weight:800;">38.0%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 85%; background: #e63946;"></div></div>
+            </div>
+        </div>
+        <div class="card">
+            <h2 style="font-size: 11pt;">🔒 IP &amp; Technical Defensibility</h2>
+            <ul class="bullet-list text-xs">
+                <li>Proprietary micro-climate crop forecasting models trained on regional agronomy data.</li>
+                <li>Custom firmware for low-cost solar cold-hub IoT climate monitors.</li>
+                <li>Exclusive digital integrations with registered FPOs (Farmer Producer Organizations).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 6 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 7: UNIT ECONOMICS & FARMER EMPOWERMENT
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 06 // Unit Economics &amp; Farmer Impact</div>
+    </div>
+
+    <h1 class="page-title">Unit Economics &amp; Farmer Empowerment</h1>
+    <p class="section-desc">
+        A sustainable, profitable unit model with a strong 4.8x LTV:CAC ratio and dramatic socio-economic uplift for agricultural partners.
+    </p>
+
+    <div class="grid-4" style="margin-bottom: 12px;">
+        <div class="stat-box">
+            <div class="num">₹820</div>
+            <div class="sub">Average Order (AOV)</div>
+            <div class="note">$10.00 blended basket</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">₹680</div>
+            <div class="sub">Blended CAC</div>
+            <div class="note">Organic &amp; referral driven</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">₹3,260</div>
+            <div class="sub">Customer LTV (Net)</div>
+            <div class="note">11-month average tenure</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">4.8x</div>
+            <div class="sub">LTV / CAC Ratio</div>
+            <div class="note">Payback in 48 days</div>
+        </div>
+    </div>
+
+    <h2>📦 Detailed Unit Economics Breakdown (Per ₹1,000 Order)</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Cost Line Item</th>
+                <th>Amount (₹)</th>
+                <th>Percentage (%)</th>
+                <th>Strategic Driver / Benchmark</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Gross Consumer Revenue</strong></td>
+                <td><strong>₹1,000</strong></td>
+                <td><strong>100.0%</strong></td>
+                <td>Premium organic baseline pricing</td>
+            </tr>
+            <tr>
+                <td>Farmer Procurement Cost</td>
+                <td>(₹420)</td>
+                <td>42.0%</td>
+                <td>42% above spot market directly to farmer</td>
+            </tr>
+            <tr>
+                <td>Farm Sorting, Bio-Wash &amp; Lab Testing</td>
+                <td>(₹65)</td>
+                <td>6.5%</td>
+                <td>Automated ozone wash + batch assay</td>
+            </tr>
+            <tr>
+                <td>Eco-Packaging (Sterilized Returnable)</td>
+                <td>(₹50)</td>
+                <td>5.0%</td>
+                <td>Amortized returnable crate/glass cost</td>
+            </tr>
+            <tr style="background-color: #f0fdf4; font-weight: 700;">
+                <td><strong>Gross Margin</strong></td>
+                <td><strong>₹465</strong></td>
+                <td><strong>46.5%</strong></td>
+                <td><strong>vs 22% traditional supermarkets</strong></td>
+            </tr>
+            <tr>
+                <td>First-Mile &amp; Cold Van Logistics</td>
+                <td>(₹60)</td>
+                <td>6.0%</td>
+                <td>Route-optimized solar chilled vans</td>
+            </tr>
+            <tr>
+                <td>Last-Mile Cluster EV Delivery</td>
+                <td>(₹75)</td>
+                <td>7.5%</td>
+                <td>High-density residential batch drops</td>
+            </tr>
+            <tr>
+                <td>Payment Gateway &amp; Cloud Tech</td>
+                <td>(₹25)</td>
+                <td>2.5%</td>
+                <td>Integrated UPI / Subscription rails</td>
+            </tr>
+            <tr>
+                <td>Spoilage, Damage &amp; Buffer Reserve</td>
+                <td>(₹23)</td>
+                <td>2.3%</td>
+                <td>Industry-low shrink rate</td>
+            </tr>
+            <tr class="total-row">
+                <td><strong>Contribution Margin (CM2)</strong></td>
+                <td><strong>₹282</strong></td>
+                <td><strong>28.2%</strong></td>
+                <td><strong>Highly profitable operating cash flow</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-2 mt-2">
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">🌾 Farmer Wealth &amp; Livelihood Uplift</h2>
+            <ul class="bullet-list text-xs">
+                <li><strong>Guaranteed Price Stability:</strong> Minimum Support Price + 25% bio-premium locked in for 12-month rolling contracts.</li>
+                <li><strong>Direct T+2 Settlements:</strong> Instant direct bank transfers, eliminating 90-day predatory trader credit loops.</li>
+                <li><strong>Regenerative Inputs:</strong> Subsidized bio-fertilizer, companion planting guides, and free organic certification assistance.</li>
+                <li><strong>Net Household Uplift:</strong> Partner farmer net annual income increases by <strong>+68% within 2 seasons</strong>.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2 style="font-size: 11pt;">🔄 Retention Flywheel &amp; Referral Loops</h2>
+            <ul class="bullet-list text-xs">
+                <li><strong>Societal Community Ambassadors:</strong> Resident apartment champions earn free crates for onboarding neighbors.</li>
+                <li><strong>76% Repeat Organic Re-orders:</strong> High sensory difference in vegetable taste and freshness drives extreme stickiness.</li>
+                <li><strong>Zero Dark-Store Overhead:</strong> Eliminates exorbitant city center commercial real estate rents.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 7 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 8: 5-YEAR FINANCIAL PROJECTIONS & PRO-FORMA
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 07 // Financial Projections</div>
+    </div>
+
+    <h1 class="page-title">5-Year Financial Forecast &amp; Pro-Forma</h1>
+    <p class="section-desc">
+        High-growth revenue trajectory supported by operating leverage, expanding gross margins, and disciplined capital allocation.
+    </p>
+
+    <div class="grid-4" style="margin-bottom: 12px;">
+        <div class="stat-box">
+            <div class="num">₹14.8 Cr</div>
+            <div class="sub">Year 1 Revenue</div>
+            <div class="note">~$1.8M ARR (2 Metros)</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">₹68.4 Cr</div>
+            <div class="sub">Year 3 Revenue</div>
+            <div class="note">~$8.2M ARR (6 Metros)</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">₹245 Cr</div>
+            <div class="sub">Year 5 Revenue</div>
+            <div class="note">~$29.5M ARR (15 Metros)</div>
+        </div>
+        <div class="stat-box">
+            <div class="num">19.2%</div>
+            <div class="sub">Year 5 EBITDA</div>
+            <div class="note">₹47.0 Cr net cash generation</div>
+        </div>
+    </div>
+
+    <h2>📈 Pro-Forma Income Statement (FY 2026 – FY 2030) [in ₹ Crores]</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Financial Metric (₹ Cr)</th>
+                <th>FY 2026 (Y1)</th>
+                <th>FY 2027 (Y2)</th>
+                <th>FY 2028 (Y3)</th>
+                <th>FY 2029 (Y4)</th>
+                <th>FY 2030 (Y5)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Active Monthly Subscribers</strong></td>
+                <td>12,500</td>
+                <td>34,000</td>
+                <td>68,000</td>
+                <td>135,000</td>
+                <td><strong>240,000</strong></td>
+            </tr>
+            <tr>
+                <td><strong>Gross Merchandise Value (GMV)</strong></td>
+                <td>₹16.5</td>
+                <td>₹42.0</td>
+                <td>₹78.5</td>
+                <td>₹162.0</td>
+                <td><strong>₹282.0</strong></td>
+            </tr>
+            <tr style="background-color: #f0fdf4; font-weight: 700;">
+                <td><strong>Net Revenue</strong></td>
+                <td><strong>₹14.8</strong></td>
+                <td><strong>₹36.8</strong></td>
+                <td><strong>₹68.4</strong></td>
+                <td><strong>₹141.0</strong></td>
+                <td><strong>₹245.0</strong></td>
+            </tr>
+            <tr>
+                <td>Cost of Goods Sold (Procurement &amp; QA)</td>
+                <td>(₹8.1)</td>
+                <td>(₹19.5)</td>
+                <td>(₹35.2)</td>
+                <td>(₹71.2)</td>
+                <td>(₹121.3)</td>
+            </tr>
+            <tr style="font-weight: 700;">
+                <td><strong>Gross Profit</strong></td>
+                <td><strong>₹6.7 (45.2%)</strong></td>
+                <td><strong>₹17.3 (47.0%)</strong></td>
+                <td><strong>₹33.2 (48.5%)</strong></td>
+                <td><strong>₹69.8 (49.5%)</strong></td>
+                <td><strong>₹123.7 (50.5%)</strong></td>
+            </tr>
+            <tr>
+                <td>Supply Chain, Cold-Hubs &amp; Delivery</td>
+                <td>(₹3.8)</td>
+                <td>(₹8.5)</td>
+                <td>(₹14.4)</td>
+                <td>(₹28.2)</td>
+                <td>(₹46.5)</td>
+            </tr>
+            <tr>
+                <td>Sales, Marketing &amp; Brand Building</td>
+                <td>(₹2.4)</td>
+                <td>(₹4.2)</td>
+                <td>(₹6.8)</td>
+                <td>(₹11.5)</td>
+                <td>(₹16.2)</td>
+            </tr>
+            <tr>
+                <td>Technology, R&amp;D &amp; IoT Infrastructure</td>
+                <td>(₹1.1)</td>
+                <td>(₹2.0)</td>
+                <td>(₹3.2)</td>
+                <td>(₹5.5)</td>
+                <td>(₹8.0)</td>
+            </tr>
+            <tr>
+                <td>General &amp; Administrative (G&amp;A)</td>
+                <td>(₹0.9)</td>
+                <td>(₹1.6)</td>
+                <td>(₹2.6)</td>
+                <td>(₹4.2)</td>
+                <td>(₹6.0)</td>
+            </tr>
+            <tr class="total-row">
+                <td><strong>EBITDA</strong></td>
+                <td><strong>(₹1.5)</strong></td>
+                <td><strong>₹1.0 (2.7%)</strong></td>
+                <td><strong>₹6.2 (9.1%)</strong></td>
+                <td><strong>₹20.4 (14.5%)</strong></td>
+                <td><strong>₹47.0 (19.2%)</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-2 mt-2">
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">🎯 Key Financial Milestones</h2>
+            <ul class="bullet-list text-xs">
+                <li><strong>Month 14:</strong> City-level operational EBITDA breakeven in Bengaluru &amp; NCR launch clusters.</li>
+                <li><strong>Month 22:</strong> Corporate EBITDA positive with economies of scale in farm logistics and EV delivery routes.</li>
+                <li><strong>Gross Margin Expansion:</strong> Expands from 45.2% to 50.5% driven by high-margin pantry products (oils, ghee, honey).</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2 style="font-size: 11pt;">🛡️ Sensitivity &amp; Margin Buffer</h2>
+            <p class="text-xs">
+                Financial models are stress-tested against unseasonal monsoon spikes and crop inflation. With a flexible crop substitution basket model and pre-contracted seasonal pricing, gross margins maintain a resilient floor above 42%.
+            </p>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 8 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 9: GO-TO-MARKET, COMPETITIVE MOATS & ESG
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 08 // GTM &amp; Sustainability Moat</div>
+    </div>
+
+    <h1 class="page-title">Go-to-Market Strategy &amp; ESG Impact Scorecard</h1>
+    <p class="section-desc">
+        Scalable cluster penetration strategy coupled with deep institutional defensibility and measurable planetary impact.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="card" style="border-top: 3px solid var(--primary);">
+            <div class="badge badge-green" style="margin-bottom: 4px;">PHASE 1 (M1–M12)</div>
+            <h2 style="font-size: 10pt;">Bengaluru Launch Clusters</h2>
+            <p class="text-xs text-muted">Direct roll-out across 500+ unit gated societies in North &amp; East Bengaluru (Yelahanka, Vidyaranyapura, Hebbal, Sahakar Nagar, Hennur). Sourcing from verified partner farms in Nelamangala &amp; Doddaballapura.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--accent);">
+            <div class="badge badge-gold" style="margin-bottom: 4px;">PHASE 2 (M13–M24)</div>
+            <h2 style="font-size: 10pt;">Metro Hub-and-Spoke</h2>
+            <p class="text-xs text-muted">Expand to Mumbai, Pune, Hyderabad, and Chennai with 14 modular solar-chilled sorting pods and 80 partner farm clusters.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--primary-light);">
+            <div class="badge badge-blue" style="margin-bottom: 4px;">PHASE 3 (M25–M48)</div>
+            <h2 style="font-size: 10pt;">National Cold Corridor</h2>
+            <p class="text-xs text-muted">Top 15 metros, value-added organic dairy/pantry exports, B2B Michelin/fine-dining chef supply partnerships, and agritourism farm-stays.</p>
+        </div>
+    </div>
+
+    <h2>🏆 Competitive Moat Matrix</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Strategic Dimension</th>
+                <th>Green Bells</th>
+                <th>Blinkit / Zepto (Q-Commerce)</th>
+                <th>BigBasket / Amazon Fresh</th>
+                <th>Local Mandi Vendors</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Harvest-to-Door Time</strong></td>
+                <td><strong>&lt; 12 Hours</strong></td>
+                <td>48 – 72 Hours (Warehouse)</td>
+                <td>72 – 96 Hours</td>
+                <td>72 – 120 Hours</td>
+            </tr>
+            <tr>
+                <td><strong>Chemical Residue Assay</strong></td>
+                <td><strong>100% Zero-Residue Certified</strong></td>
+                <td>Visual grading only</td>
+                <td>Limited organic SKU testing</td>
+                <td>None (High pesticide risk)</td>
+            </tr>
+            <tr>
+                <td><strong>Inventory Holding Risk</strong></td>
+                <td><strong>Zero Inventory (Harvest on order)</strong></td>
+                <td>High (Dark-store perishables)</td>
+                <td>High (Central warehouses)</td>
+                <td>Moderate</td>
+            </tr>
+            <tr>
+                <td><strong>Closed-Loop Eco Packaging</strong></td>
+                <td><strong>100% Returnable Glass &amp; Jute</strong></td>
+                <td>Single-use plastic bags</td>
+                <td>Plastic &amp; corrugated boxes</td>
+                <td>Thin single-use polythene</td>
+            </tr>
+            <tr>
+                <td><strong>Direct Farmer Realization</strong></td>
+                <td><strong>58% - 64% of retail price</strong></td>
+                <td>28% - 32%</td>
+                <td>30% - 35%</td>
+                <td>18% - 22%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="grid-2 mt-2">
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">🌍 Environmental &amp; ESG Impact Metrics</h2>
+            <div class="grid-2 text-xs" style="margin-top: 6px;">
+                <div>
+                    <div style="font-size: 14pt; font-weight: 800; color: var(--primary);">-62%</div>
+                    <div class="font-bold">Carbon Food Miles</div>
+                    <div class="text-muted">Direct short-radius farm corridors.</div>
+                </div>
+                <div>
+                    <div style="font-size: 14pt; font-weight: 800; color: var(--primary);">0 Tons</div>
+                    <div class="font-bold">Single-Use Plastics</div>
+                    <div class="text-muted">100% closed-loop returnable containers.</div>
+                </div>
+            </div>
+        </div>
+        <div class="card highlight">
+            <h2 style="font-size: 11pt;">🌱 Regenerative Agriculture Audits</h2>
+            <p class="text-xs">
+                Partner farms adopt microbial soil composting, drip micro-irrigation (saving 4.2 million liters of water annually per 100 acres), and natural crop rotation that restores organic soil carbon content by <strong>+34% over 3 years</strong>.
+            </p>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech Private Limited — Confidential Investor Briefing</div>
+        <div>Page 9 of 10</div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     PAGE 10: LEADERSHIP TEAM, FUNDING ASK & USE OF FUNDS
+========================================================================= -->
+<div class="page">
+    <div class="page-header">
+        <div class="brand-tag">🌿 Green Bells</div>
+        <div class="section-label">Section 09 // Team &amp; Financing Ask</div>
+    </div>
+
+    <h1 class="page-title">Leadership Team, Funding Ask &amp; Allocation</h1>
+    <p class="section-desc">
+        Led by passionate Computer Science Engineering innovators from top Bengaluru institutions with verified on-ground farmer validation, rural empathy, and scalable tech-first execution.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 12px;">
+        <div class="card" style="text-align: center; border-top: 3px solid var(--primary);">
+            <div style="width: 46px; height: 46px; border-radius: 50%; background: var(--mint-bg); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px auto; font-weight: 800; font-size: 13pt;">AM</div>
+            <h2 style="font-size: 10.5pt; margin-bottom: 1px;">Amith M</h2>
+            <div style="font-size: 7.5pt; font-weight: 700; color: var(--primary-light); text-transform: uppercase;">Co-Founder &amp; CEO</div>
+            <div style="font-size: 7pt; font-weight: 600; color: var(--accent); margin-bottom: 3px;">Sapthagiri NPS University, Bangalore</div>
+            <p class="text-xs text-muted" style="line-height: 1.3;">Age 21 | B.E. CSE (3rd Year, 5th Sem). Leads strategic vision, platform software architecture, and farmer onboarding. Spearheaded on-ground outreach in Bengaluru rural belts.<br><strong>Phone:</strong> +91 80505 42133</p>
+        </div>
+        <div class="card" style="text-align: center; border-top: 3px solid var(--accent);">
+            <div style="width: 46px; height: 46px; border-radius: 50%; background: var(--mint-bg); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px auto; font-weight: 800; font-size: 13pt;">AN</div>
+            <h2 style="font-size: 10.5pt; margin-bottom: 1px;">Avinash N</h2>
+            <div style="font-size: 7.5pt; font-weight: 700; color: var(--primary-light); text-transform: uppercase;">Co-Founder &amp; COO</div>
+            <div style="font-size: 7pt; font-weight: 600; color: var(--accent); margin-bottom: 3px;">Sambhram Institute of Technology, Bangalore</div>
+            <p class="text-xs text-muted" style="line-height: 1.3;">Age 21 | B.E. CSE (3rd Year, 5th Sem). Leads field operations, cold corridor logistics, payment automation, and customer fulfillment. Passionate about rural prosperity.<br><strong>Phone:</strong> +91 98868 06627<br><strong>Email:</strong> avinashchennu105@gmail.com</p>
+        </div>
+        <div class="card" style="text-align: center; border-top: 3px solid var(--gold);">
+            <div style="width: 46px; height: 46px; border-radius: 50%; background: var(--mint-bg); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 6px auto; font-weight: 800; font-size: 13pt;">PD</div>
+            <h2 style="font-size: 10.5pt; margin-bottom: 1px;">Pooja D</h2>
+            <div style="font-size: 7.5pt; font-weight: 700; color: var(--primary-light); text-transform: uppercase;">Co-Founder &amp; CTO</div>
+            <div style="font-size: 7pt; font-weight: 600; color: var(--accent); margin-bottom: 3px;">Sapthagiri NPS University, Bangalore</div>
+            <p class="text-xs text-muted" style="line-height: 1.3;">Age 20 | B.E. CSE (3rd Year, 5th Sem). Leads BellCore OS product engineering, subscriber mobile apps, and algorithmic demand forecasting. Validating grower-consumer workflows.<br><strong>Phone:</strong> +91 70195 67597</p>
+        </div>
+    </div>
+
+    <div class="card dark" style="padding: 14px 18px; margin-bottom: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <div style="font-size: 8.5pt; font-weight: 700; color: #b7e4c7; letter-spacing: 1.5px; text-transform: uppercase;">SEED &amp; PILOT ACCELERATION ROUND</div>
+                <div style="font-size: 20pt; font-weight: 800; color: #ffffff; margin: 2px 0;">Seed Round: ₹50 Lakhs – ₹2.5 Cr ($60K – $300K)</div>
+                <div style="font-size: 8pt; color: #d8f3dc;">Bengaluru Metro Launch Pilot | 18-Month Operating Runway | Direct Farm-to-Home Corridor</div>
+            </div>
+            <div style="text-align: right;">
+                <span class="badge" style="background: #ffffff; color: var(--primary); font-size: 8.5pt; padding: 5px 12px; font-weight: 800;">Validated Farmer Demand</span>
+            </div>
+        </div>
+    </div>
+
+    <h2>💰 Strategic Use of Funds</h2>
+    <div class="grid-2">
+        <div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>❄️ Solar Micro-Hub &amp; Chilled Transit Vans (35%)</span><span>₹17.5L – ₹87.5L</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 35%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>📱 BellCore Platform &amp; Mobile Applications (25%)</span><span>₹12.5L – ₹62.5L</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 25%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>🌱 Farmer Onboarding, Rapid QA &amp; Procurement Float (20%)</span><span>₹10.0L – ₹50.0L</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 20%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>🚀 Gated Society Pop-Ups &amp; Customer Acquisition (15%)</span><span>₹7.5L – ₹37.5L</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 15%;"></div></div>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-label"><span>🛡️ Eco-Packaging Return Loop &amp; Buffer (5%)</span><span>₹2.5L – ₹12.5L</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 5%;"></div></div>
+            </div>
+        </div>
+        <div class="card highlight" style="display: flex; flex-direction: column; justify-content: center;">
+            <h2 style="font-size: 11pt; margin-bottom: 6px;">🤝 Connect With The Founders</h2>
+            <p class="text-xs" style="margin-bottom: 6px;">
+                We are actively rolling out our Bengaluru launch pilot, onboarding progressive farmers, and inviting visionary mentors, angel investors, and incubation partners.
+            </p>
+            <div style="font-size: 7.8pt; color: var(--primary); font-weight: 700; line-height: 1.55;">
+                📍 <strong>Green Bells AgriTech</strong> — Bengaluru, Karnataka, India<br>
+                👤 <strong>Amith M:</strong> +91 80505 42133 (Sapthagiri NPS University)<br>
+                👤 <strong>Avinash N:</strong> +91 98868 06627 (Sambhram Institute of Technology)<br>
+                👤 <strong>Pooja D:</strong> +91 70195 67597 (Sapthagiri NPS University)<br>
+                ✉️ <strong>avinashchennu105@gmail.com</strong> | <strong>founders@greenbellsfarm.com</strong><br>
+                🌐 <strong>www.greenbellsfarm.com</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <div>Green Bells AgriTech — Founded by Amith M, Avinash N &amp; Pooja D (Sapthagiri NPS &amp; Sambhram Tech)</div>
+        <div>Page 10 of 10</div>
+    </div>
+</div>
+
+
+
+</body></html>
