@@ -1,6 +1,7 @@
 node_modules
 .next
 out
+dist-pages
 .env
 .env.local
 prisma/dev.db
