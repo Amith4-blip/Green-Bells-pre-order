@@ -3,26 +3,15 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ShoppingBag, User, LogOut, FileText, Sprout } from "lucide-react";
+import { ShoppingBag, User, LogOut, FileText, Sprout, Package } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { formatInr } from "@/lib/constants";
-
-const LINKS = [
-  { href: "/", label: "Storefront", matchPrefix: false },
-  { href: "/orders", label: "Track Orders", matchPrefix: true },
-  { href: "/farmer", label: "Farmer Portal", matchPrefix: true },
-  { href: "/admin", label: "Admin Portal", matchPrefix: true },
-  { href: "/pages", label: "All Pages", matchPrefix: false },
-];
 
 export function Navbar() {
   const pathname = usePathname();
   const { user, cartCount, pricing, logout } = useApp();
 
-  const isLinkActive = (href: string, matchPrefix: boolean) => {
-    if (href === "/") return pathname === "/";
-    return matchPrefix ? pathname.startsWith(href) : pathname === href;
-  };
+  const isPortal = pathname.startsWith("/farmer") || pathname.startsWith("/admin");
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-emerald-200 bg-white/95 backdrop-blur-md shadow-xs">
@@ -53,31 +42,30 @@ export function Navbar() {
               GREEN BELLS
             </div>
             <div className="text-[11px] font-semibold text-emerald-700">
-              Farm-to-Customer Ordering
+              {pathname.startsWith("/farmer")
+                ? "Farmer Partner Portal"
+                : pathname.startsWith("/admin")
+                ? "Admin Operations Portal"
+                : "Farm-to-Customer Ordering"}
             </div>
           </div>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 rounded-xl bg-slate-100 p-1">
-          {LINKS.map((link) => {
-            const active = isLinkActive(link.href, link.matchPrefix);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
-                  active
-                    ? "bg-[#1b4332] text-white shadow-xs"
-                    : "text-slate-700 hover:bg-white hover:text-[#1b4332]"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-        </nav>
-
         <div className="flex items-center gap-2 shrink-0">
+          {!isPortal && (
+            <Link
+              href="/orders"
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+                pathname.startsWith("/orders")
+                  ? "border-[#1b4332] bg-emerald-50 text-[#1b4332]"
+                  : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              }`}
+            >
+              <Package className="h-3.5 w-3.5 text-emerald-700" />
+              <span>Track Orders</span>
+            </Link>
+          )}
+
           {user ? (
             <div className="flex items-center gap-1.5">
               <Link
@@ -118,55 +106,28 @@ export function Navbar() {
             </div>
           )}
 
-          <Link
-            href="/cart"
-            aria-label="View shopping cart"
-            className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold shadow-sm transition ${
-              pathname === "/cart" || pathname === "/checkout"
-                ? "bg-[#2d6a4f] text-white ring-2 ring-emerald-300"
-                : "bg-[#1b4332] text-white hover:bg-[#2d6a4f]"
-            }`}
-          >
-            <ShoppingBag className="h-4 w-4 text-emerald-300" />
-            {cartCount > 0 ? (
-              <span>
-                {cartCount} · {formatInr(pricing.totalInr)}
-              </span>
-            ) : (
-              <span>Cart</span>
-            )}
-          </Link>
-        </div>
-      </div>
-
-      {/* Mobile navigation */}
-      <nav
-        aria-label="Mobile navigation"
-        className="flex md:hidden items-center gap-1.5 overflow-x-auto border-t border-slate-100 px-4 py-2 no-scrollbar"
-      >
-        {LINKS.map((link) => {
-          const active = isLinkActive(link.href, link.matchPrefix);
-          return (
+          {!isPortal && (
             <Link
-              key={link.href}
-              href={link.href}
-              className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold ${
-                active ? "bg-[#1b4332] text-white" : "bg-slate-100 text-slate-700"
+              href="/cart"
+              aria-label="View shopping cart"
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-extrabold shadow-sm transition ${
+                pathname === "/cart" || pathname === "/checkout"
+                  ? "bg-[#2d6a4f] text-white ring-2 ring-emerald-300"
+                  : "bg-[#1b4332] text-white hover:bg-[#2d6a4f]"
               }`}
             >
-              {link.label}
+              <ShoppingBag className="h-4 w-4 text-emerald-300" />
+              {cartCount > 0 ? (
+                <span>
+                  {cartCount} · {formatInr(pricing.totalInr)}
+                </span>
+              ) : (
+                <span>Cart</span>
+              )}
             </Link>
-          );
-        })}
-        <Link
-          href="/cart"
-          className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold ${
-            pathname === "/cart" ? "bg-[#1b4332] text-white" : "bg-slate-100 text-slate-700"
-          }`}
-        >
-          Cart ({cartCount})
-        </Link>
-      </nav>
+          )}
+        </div>
+      </div>
     </header>
   );
 }
