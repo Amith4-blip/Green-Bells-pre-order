@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <rect width="320" height="220" rx="20" fill="#fee2e2"/>
+  <circle cx="132" cy="118" r="42" fill="#dc2626"/>
+  <circle cx="188" cy="122" r="38" fill="#ef4444"/>
+  <circle cx="118" cy="102" r="10" fill="#fca5a5" opacity="0.6"/>
+  <path d="M132 76 L120 62 M132 76 L145 64 M132 76 L132 58" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M188 84 L177 70 M188 84 L200 72 M188 84 L188 66" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+  <text x="160" y="204" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#7f1d1d">HEIRLOOM TOMATOES</text>
+</svg>

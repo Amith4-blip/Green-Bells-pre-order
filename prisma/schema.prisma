@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String       @id @default(cuid())
+  name           String
+  email          String       @unique
+  phone          String
+  passwordHash   String
+  role           String       @default("CUSTOMER") // CUSTOMER | FARMER | ADMIN
+  defaultAddress String?
+  defaultCity    String?
+  defaultPincode String?
+  farmProfile    FarmProfile?
+  sessions       Session[]
+  orders         Order[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model FarmProfile {
+  id              String      @id @default(cuid())
+  userId          String      @unique
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  farmName        String
+  farmerName      String
+  village         String
+  district        String      @default("Bengaluru Rural")
+  distanceKm      Int         @default(30)
+  bio             String      @default("")
+  harvestSchedule String      @default("Dawn Harvest 5:30 AM · Same-day Evening Drop")
+  phone           String
+  isVerified      Boolean     @default(true)
+  products        Product[]
+  orderItems      OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String
+  taxRatePct  Float     @default(0)
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id            String      @id @default(cuid())
+  slug          String      @unique
+  name          String
+  description   String
+  photoUrl      String
+  priceInr      Int
+  unit          String
+  stockQty      Int         @default(25)
+  isPaused      Boolean     @default(false)
+  harvestNote   String      @default("Harvested at dawn · Delivered under 12 hours")
+  categoryId    String
+  category      Category    @relation(fields: [categoryId], references: [id])
+  farmProfileId String
+  farmProfile   FarmProfile @relation(fields: [farmProfileId], references: [id], onDelete: Cascade)
+  orderItems    OrderItem[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([categoryId])
+  @@index([farmProfileId])
+}
+
+model Order {
+  id               String               @id @default(cuid())
+  orderNumber      String               @unique
+  receiptToken     String
+  userId           String?
+  user             User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName     String
+  customerEmail    String
+  customerPhone    String
+  deliveryAddress  String
+  deliveryCity     String               @default("Bengaluru")
+  deliveryPincode  String
+  deliveryNotes    String               @default("")
+  paymentMethod    String               @default("PAY_ON_DELIVERY")
+  paymentStatus    String               @default("PREORDER_CONFIRMED")
+  subtotalInr      Int
+  deliveryFeeInr   Int
+  taxInr           Int
+  totalInr         Int
+  status           String               @default("ORDER_PLACED")
+  statusUpdatedAt  DateTime             @default(now())
+  sheetsSyncStatus String               @default("PENDING") // PENDING | SYNCED | FAILED | NOT_CONFIGURED
+  sheetsRowNumber  Int?
+  lastSyncedAt     DateTime?
+  sheetsLastError  String?
+  sheetsRetryCount Int                  @default(0)
+  items            OrderItem[]
+  statusHistory    OrderStatusHistory[]
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([sheetsSyncStatus])
+}
+
+model OrderItem {
+  id                  String       @id @default(cuid())
+  orderId             String
+  order               Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId           String?
+  product             Product?     @relation(fields: [productId], references: [id], onDelete: SetNull)
+  farmProfileId       String?
+  farmProfile         FarmProfile? @relation(fields: [farmProfileId], references: [id], onDelete: SetNull)
+  productNameSnapshot String
+  farmNameSnapshot    String
+  unitSnapshot        String
+  quantity            Int
+  unitPriceInr        Int
+  taxRatePct          Float        @default(0)
+  lineTotalInr        Int
+
+  @@index([orderId])
+  @@index([farmProfileId])
+}
+
+model OrderStatusHistory {
+  id            String   @id @default(cuid())
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status        String
+  note          String   @default("")
+  updatedByRole String
+  updatedByName String
+  createdAt     DateTime @default(now())
+
+  @@index([orderId])
+}
