@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <rect width="320" height="220" rx="20" fill="#d8f3dc"/>
+  <path d="M160 165 C105 155, 85 95, 130 55 C155 75, 165 115, 160 165 Z" fill="#2d6a4f"/>
+  <path d="M160 165 C215 155, 235 95, 190 55 C165 75, 155 115, 160 165 Z" fill="#40916c"/>
+  <path d="M160 172 C130 135, 135 75, 160 40 C185 75, 190 135, 160 172 Z" fill="#52b788"/>
+  <line x1="160" y1="60" x2="160" y2="178" stroke="#1b4332" stroke-width="4" stroke-linecap="round"/>
+  <text x="160" y="204" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#1b4332">DAWN LEAFY GREENS</text>
+</svg>
