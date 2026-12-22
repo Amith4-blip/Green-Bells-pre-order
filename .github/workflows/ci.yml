@@ -39,12 +39,29 @@ jobs:
           psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/seeds/001_seed.sql
           psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/tests/001_schema_tests.sql
 
-      - name: Backend tests & build
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install --no-audit --no-fund
+
+      - name: Backend unit tests
         working-directory: backend
         run: |
-          npm install --no-audit --no-fund
-          npm test
-          npm run build
+          if ! npm test > /tmp/jest.log 2>&1; then
+            cat /tmp/jest.log
+            echo "::error::$(tail -n 30 /tmp/jest.log | tr '\n' ' ')"
+            exit 1
+          fi
+          cat /tmp/jest.log
+
+      - name: Backend build
+        working-directory: backend
+        run: |
+          if ! npm run build > /tmp/build.log 2>&1; then
+            cat /tmp/build.log
+            echo "::error::$(tail -n 30 /tmp/build.log | tr '\n' ' ')"
+            exit 1
+          fi
+          cat /tmp/build.log
 
       - name: Backend live DB E2E integration tests
         working-directory: backend
