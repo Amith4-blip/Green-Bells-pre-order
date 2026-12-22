@@ -91,7 +91,7 @@ describe("Admin OrdersPage", () => {
     expect(screen.getByText("NOT PAID")).toBeInTheDocument();
     expect(screen.getByText("Ananya Sharma")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Delivered\s*1/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^Delivered\s*1$/i }));
 
     await waitFor(() => {
       expect(screen.getByText("GB-20261222-001002")).toBeInTheDocument();

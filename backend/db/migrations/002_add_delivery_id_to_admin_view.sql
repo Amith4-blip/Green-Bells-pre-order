@@ -23,7 +23,6 @@ SELECT
   cu.id AS customer_id,
   cu.name AS customer_name,
   cu.phone AS customer_phone,
-  d.id AS delivery_id,
   dp.id AS partner_id,
   dp.name AS partner_name,
   dp.phone AS partner_phone,
@@ -49,7 +48,8 @@ SELECT
       WHERE oi.order_id = o.id
     ),
     '[]'::jsonb
-  ) AS items
+  ) AS items,
+  d.id AS delivery_id
 FROM orders o
 JOIN users cu ON cu.id = o.customer_id
 LEFT JOIN deliveries d ON d.order_id = o.id AND d.is_current = TRUE
