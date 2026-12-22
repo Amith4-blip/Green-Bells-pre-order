@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-green_bells}
+      POSTGRES_USER: ${POSTGRES_USER:-gb_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - gb_pg_prod:/var/lib/postgresql/data
+      - ../backend/db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gb_app} -d ${POSTGRES_DB:-green_bells}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD}"]
+    volumes:
+      - gb_redis_prod:/data
+
+  backend:
+    build:
+      context: ../backend
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env.prod
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  admin-web:
+    build:
+      context: ../admin-web
+      args:
+        VITE_API_BASE_URL: ${PUBLIC_API_BASE_URL:-https://api.greenbells.in/api/v1}
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      API_DOMAIN: ${API_DOMAIN:-api.greenbells.in}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:-admin.greenbells.in}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - gb_caddy_data:/data
+      - gb_caddy_config:/config
+    depends_on:
+      - backend
+      - admin-web
+
+volumes:
+  gb_pg_prod:
+  gb_redis_prod:
+  gb_caddy_data:
+  gb_caddy_config:

@@ -1,0 +1,9 @@
+{$API_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy backend:4000
+}
+
+{$ADMIN_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy admin-web:80
+}

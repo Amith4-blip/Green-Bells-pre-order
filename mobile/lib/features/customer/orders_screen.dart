@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../core/format.dart';
+import '../../core/theme.dart';
+import 'customer_state.dart';
+
+class CustomerOrdersScreen extends StatefulWidget {
+  const CustomerOrdersScreen({super.key});
+
+  @override
+  State<CustomerOrdersScreen> createState() => _CustomerOrdersScreenState();
+}
+
+class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
+  List<Map<String, dynamic>> _orders = [];
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final res = await context.read<CustomerState>().api.get('/orders') as List<dynamic>;
+      setState(() => _orders = res.cast<Map<String, dynamic>>());
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _cancelOrder(String id) async {
+    try {
+      await context.read<CustomerState>().api.post('/orders/$id/cancel', {'reason': 'Customer cancelled'});
+      await _load();
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+    }
+  }
+
+  Future<void> _reportIssue(String orderId) async {
+    final desc = TextEditingController();
+    String issueType = 'DAMAGED';
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          title: const Text('Report Issue'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              DropdownButtonFormField<String>(
+                value: issueType,
+                items: const [
+                  DropdownMenuItem(value: 'DAMAGED', child: Text('Damaged item')),
+                  DropdownMenuItem(value: 'STALE', child: Text('Stale produce')),
+                  DropdownMenuItem(value: 'MISSING', child: Text('Missing item')),
+                  DropdownMenuItem(value: 'OTHER', child: Text('Other')),
+                ],
+                onChanged: (v) => setLocal(() => issueType = v!),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: desc,
+                maxLines: 3,
+                decoration: const InputDecoration(labelText: 'Describe the issue'),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+            ElevatedButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Submit')),
+          ],
+        ),
+      ),
+    );
+    if (ok == true && desc.text.trim().isNotEmpty) {
+      await context.read<CustomerState>().api.post('/orders/$orderId/issues', {
+        'issueType': issueType,
+        'description': desc.text.trim(),
+      });
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Issue submitted for admin review.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Orders')),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+              ? Center(child: Text(_error!))
+              : _orders.isEmpty
+                  ? const Center(child: Text('No orders yet.'))
+                  : RefreshIndicator(
+                      onRefresh: _load,
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(12),
+                        itemCount: _orders.length,
+                        itemBuilder: (_, idx) {
+                          final o = _orders[idx];
+                          final status = o['status'] as String;
+                          final items = (o['items'] as List<dynamic>? ?? []).cast<Map<String, dynamic>>();
+                          final totalPaise = (o['total_paise'] as num).toInt();
+
+                          return Card(
+                            margin: const EdgeInsets.only(bottom: 12),
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(o['order_number'] as String,
+                                          style: const TextStyle(fontWeight: FontWeight.w900, color: GreenBellsTheme.forest)),
+                                      Chip(
+                                        label: Text(GbFormat.statusLabel(status),
+                                            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
+                                        backgroundColor: GreenBellsTheme.mint,
+                                        visualDensity: VisualDensity.compact,
+                                      ),
+                                    ],
+                                  ),
+                                  Text(
+                                    '${o['payment_method']} · ${o['payment_status']} · Placed ${GbFormat.dateTimeIst(o['placed_at'] as String?)}',
+                                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                                  ),
+                                  const Divider(height: 16),
+                                  ...items.map((it) => Text(
+                                        '${it['quantity']}× ${it['product_name_snapshot']} (${it['product_unit_snapshot']}) — ${GbFormat.inr((it['line_total_paise'] as num).toInt())}',
+                                        style: const TextStyle(fontSize: 13),
+                                      )),
+                                  const SizedBox(height: 8),
+                                  Text('Total: ${GbFormat.inr(totalPaise)}',
+                                      style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                                  const SizedBox(height: 10),
+                                  Wrap(
+                                    spacing: 8,
+                                    children: [
+                                      if (GbFormat.canCustomerCancel(status))
+                                        OutlinedButton(
+                                          style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
+                                          onPressed: () => _cancelOrder(o['id'] as String),
+                                          child: const Text('Cancel Order'),
+                                        ),
+                                      if (status == 'DELIVERED')
+                                        OutlinedButton(
+                                          onPressed: () => _reportIssue(o['id'] as String),
+                                          child: const Text('Report Issue'),
+                                        ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+    );
+  }
+}

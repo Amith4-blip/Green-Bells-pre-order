@@ -1,0 +1,83 @@
+name: Green Bells CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  database-and-backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: green_bells
+          POSTGRES_USER: gb_app
+          POSTGRES_PASSWORD: gb_ci_password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U gb_app -d green_bells"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run DB migrations, seed & schema tests
+        env:
+          PGPASSWORD: gb_ci_password
+        run: |
+          psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/migrations/001_initial_schema.sql
+          psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/migrations/002_add_delivery_id_to_admin_view.sql
+          psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/seeds/001_seed.sql
+          psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/tests/001_schema_tests.sql
+
+      - name: Backend tests & build
+        working-directory: backend
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+
+      - name: Backend live DB E2E integration tests
+        working-directory: backend
+        env:
+          RUN_INTEGRATION_TESTS: "1"
+          DATABASE_URL: postgresql://gb_app:gb_ci_password@localhost:5432/green_bells
+          REDIS_URL: redis://localhost:6379
+          JWT_SECRET: ci-jwt-secret-must-be-at-least-32-chars-long
+          OTP_HMAC_SECRET: ci-otp-hmac-secret
+          RAZORPAY_WEBHOOK_SECRET: whsec_ci_test
+        run: npm test -- test/integration-e2e.spec.ts
+
+  admin-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: admin-web
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+
+  mobile-flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: mobile
+        run: |
+          flutter pub get
+          flutter test
