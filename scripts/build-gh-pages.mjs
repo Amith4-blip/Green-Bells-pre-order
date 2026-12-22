@@ -3,6 +3,7 @@ import path from "node:path";
 
 const rootDir = process.cwd();
 const outDir = path.join(rootDir, "dist-pages");
+const repoUrl = (process.env.REPO_URL || "https://github.com/Amith4-blip/Green-Bells-pre-order").replace(/\/+$/, "");
 
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(outDir, "images", "products"), { recursive: true });
@@ -257,7 +258,7 @@ const html = `<!DOCTYPE html>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn btn-outline" href="./green_bells_business_plan.html" target="_blank" rel="noreferrer">Business Plan</a>
-        <a class="btn btn-outline" href="https://github.com/Amith4-blip/Green-Bells-pre-order" target="_blank" rel="noreferrer">Full-Stack Repo</a>
+        <a class="btn btn-outline" href="${repoUrl}" target="_blank" rel="noreferrer">Full-Stack Repo</a>
         <button class="btn btn-primary" onclick="toggleCart(true)">Cart (<span id="cart-count">0</span> · ₹<span id="cart-total-btn">0</span>)</button>
       </div>
     </div>
@@ -271,7 +272,7 @@ const html = `<!DOCTYPE html>
     </section>
 
     <div class="notice">
-      <strong>Static GitHub Pages Mode:</strong> GitHub Pages hosts static files only. Cart &amp; sample receipt preview run locally in your browser here; for full-stack Prisma SQLite persistence, Farmer/Admin RBAC portals, and Google Sheets sync, run the Next.js server from <a href="https://github.com/Amith4-blip/Green-Bells-pre-order" target="_blank" rel="noreferrer">the repository</a>.
+      <strong>Static GitHub Pages Mode:</strong> GitHub Pages hosts static files only. Cart &amp; sample receipt preview run locally in your browser here; for full-stack Prisma SQLite persistence, Farmer/Admin RBAC portals, and Google Sheets sync, run the Next.js server from <a href="${repoUrl}" target="_blank" rel="noreferrer">the repository</a>.
     </div>
 
     <div class="controls">
@@ -294,7 +295,18 @@ const html = `<!DOCTYPE html>
     const PRODUCTS = ${JSON.stringify(PRODUCTS)};
     const CATEGORIES = ["All", ...new Set(PRODUCTS.map(p => p.category))];
     let activeCat = "All";
-    let cart = JSON.parse(localStorage.getItem("gb_gh_cart") || "{}");
+    let cart = {};
+    try { cart = JSON.parse(localStorage.getItem("gb_gh_cart") || "{}") || {}; } catch { cart = {}; }
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[ch]));
+    }
 
     function saveCart() { localStorage.setItem("gb_gh_cart", JSON.stringify(cart)); }
 
@@ -369,7 +381,7 @@ const html = `<!DOCTYPE html>
       const foot = document.getElementById("drawer-foot");
       const pr = calcPricing();
       if (receipt) {
-        body.innerHTML = '<div class="receipt"><h3 style="color:#1b4332;margin-bottom:6px;">Preview Order Confirmed</h3><p><strong>Order #:</strong> ' + receipt.orderNumber + '</p><p><strong>Name:</strong> ' + receipt.name + '</p><p><strong>Address:</strong> ' + receipt.address + '</p><p style="margin-top:8px;"><strong>Total:</strong> ₹' + receipt.total + '</p></div>';
+        body.innerHTML = '<div class="receipt"><h3 style="color:#1b4332;margin-bottom:6px;">Preview Order Confirmed</h3><p><strong>Order #:</strong> ' + esc(receipt.orderNumber) + '</p><p><strong>Name:</strong> ' + esc(receipt.name) + '</p><p><strong>Address:</strong> ' + esc(receipt.address) + '</p><p style="margin-top:8px;"><strong>Total:</strong> ₹' + esc(receipt.total) + '</p></div>';
         foot.innerHTML = '<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="toggleCart(false)">Done</button>';
         return;
       }
