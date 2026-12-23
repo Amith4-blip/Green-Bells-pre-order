@@ -121,7 +121,7 @@ describeIfLive("Green Bells Live DB E2E Integration Suite", () => {
     const deliveredList = await reportsCtrl.listOrders("delivered");
     const row = deliveredList.find((o: any) => o.id === orderId);
     expect(row).toBeDefined();
-    expect(row.is_paid).toBe(true);
+    expect(row!.is_paid).toBe(true);
 
     // Restore product price for cleanliness
     await db.query(`UPDATE products SET price_paise = price_paise - 5000 WHERE id = $1`, [productId]);
