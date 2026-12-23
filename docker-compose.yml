@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: green-bells-postgres
+    container_name: gb-app-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: green_bells
@@ -10,7 +10,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - gb_pg_data:/var/lib/postgresql/data
+      - gb_app_pg_data:/var/lib/postgresql/data
       - ./backend/db/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U gb_app -d green_bells"]
@@ -20,13 +20,13 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: green-bells-redis
+    container_name: gb-app-redis
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     ports:
       - "6379:6379"
     volumes:
-      - gb_redis_data:/data
+      - gb_app_redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -34,5 +34,5 @@ services:
       retries: 10
 
 volumes:
-  gb_pg_data:
-  gb_redis_data:
+  gb_app_pg_data:
+  gb_app_redis_data:

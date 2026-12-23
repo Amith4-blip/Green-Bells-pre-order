@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../../core/format.dart';
 import '../../core/theme.dart';
 import 'customer_state.dart';
@@ -12,6 +13,7 @@ class CustomerOrdersScreen extends StatefulWidget {
 }
 
 class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
+  final Razorpay _razorpay = Razorpay();
   List<Map<String, dynamic>> _orders = [];
   bool _loading = true;
   String? _error;
@@ -19,7 +21,43 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   @override
   void initState() {
     super.initState();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, (_) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Payment submitted! Waiting for server webhook confirmation…')),
+      );
+      _load();
+    });
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, (PaymentFailureResponse res) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Payment failed (${res.message}). You can retry anytime.')),
+      );
+    });
     _load();
+  }
+
+  @override
+  void dispose() {
+    _razorpay.clear();
+    super.dispose();
+  }
+
+  Future<void> _retryPayment(String orderId) async {
+    try {
+      final state = context.read<CustomerState>();
+      final res = await state.api.post('/payments/$orderId/retry') as Map<String, dynamic>;
+      final rp = res['razorpayOrder'] as Map<String, dynamic>;
+      _razorpay.open({
+        'key': rp['keyId'],
+        'order_id': rp['id'],
+        'amount': rp['amount'],
+        'currency': rp['currency'],
+        'name': 'Green Bells',
+        'description': 'Retry Order Payment',
+        'prefill': {'contact': state.api.user?.phone ?? ''},
+      });
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+    }
   }
 
   Future<void> _load() async {
@@ -148,6 +186,13 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                   Wrap(
                                     spacing: 8,
                                     children: [
+                                      if (o['payment_method'] == 'ONLINE' &&
+                                          o['payment_status'] != 'PAID' &&
+                                          status != 'CANCELLED')
+                                        ElevatedButton(
+                                          onPressed: () => _retryPayment(o['id'] as String),
+                                          child: const Text('Retry Payment'),
+                                        ),
                                       if (GbFormat.canCustomerCancel(status))
                                         OutlinedButton(
                                           style: OutlinedButton.styleFrom(foregroundColor: Colors.red),

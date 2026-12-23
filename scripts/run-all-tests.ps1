@@ -3,7 +3,7 @@ $root = Split-Path -Parent $PSScriptRoot
 
 Write-Host "==> 1/4 PostgreSQL schema tests" -ForegroundColor Green
 Get-Content "$root\backend\db\tests\001_schema_tests.sql" -Raw |
-  docker exec -i green-bells-postgres psql -U gb_app -d green_bells -v ON_ERROR_STOP=1
+  docker exec -i gb-app-postgres psql -U gb_app -d green_bells -v ON_ERROR_STOP=1
 
 Write-Host "==> 2/4 NestJS backend unit & build checks" -ForegroundColor Green
 Push-Location "$root\backend"

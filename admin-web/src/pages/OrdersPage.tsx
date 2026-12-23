@@ -75,6 +75,21 @@ export function OrdersPage() {
     }
   }
 
+  async function settleCash(orderId: string, deliveryId: string) {
+    setBusyId(orderId);
+    setError("");
+    try {
+      await apiFetch(`/admin/deliveries/${deliveryId}/settle-cash`, {
+        method: "POST",
+      });
+      await loadAll(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to record cash handover");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   const activeOrders = tab === "not_delivered" ? notDelivered : delivered;
 
   return (
@@ -240,9 +255,21 @@ export function OrdersPage() {
                       <div className="text-amber-700 font-semibold">Unassigned</div>
                     )}
                     {order.cash_collected_paise ? (
-                      <div className="text-[11px] text-emerald-800 font-semibold">
-                        COD Cash Collected: {formatInr(order.cash_collected_paise)}{" "}
-                        {order.cash_handed_in_at ? "(Settled)" : "(With partner)"}
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] text-emerald-800 font-semibold">
+                          COD Cash Collected: {formatInr(order.cash_collected_paise)}{" "}
+                          {order.cash_handed_in_at ? "(Settled)" : "(With partner)"}
+                        </div>
+                        {!order.cash_handed_in_at && order.delivery_id && (
+                          <button
+                            type="button"
+                            disabled={busyId === order.id}
+                            onClick={() => settleCash(order.id, order.delivery_id!)}
+                            className="rounded-lg bg-amber-600 px-3 py-1 text-[11px] font-bold text-white hover:bg-amber-700 cursor-pointer"
+                          >
+                            Mark Cash Settled
+                          </button>
+                        )}
                       </div>
                     ) : null}
                   </div>

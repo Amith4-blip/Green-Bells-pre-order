@@ -5,7 +5,7 @@ set -euo pipefail
 # Schedule via cron: 0 2 * * * /opt/green-bells/infra/backup-postgres.sh >> /var/log/gb-backup.log 2>&1
 
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/green-bells}"
-PG_CONTAINER="${PG_CONTAINER:-green-bells-postgres}"
+PG_CONTAINER="${PG_CONTAINER:-gb-app-postgres}"
 PG_USER="${POSTGRES_USER:-gb_app}"
 PG_DB="${POSTGRES_DB:-green_bells}"
 RETENTION_DAYS="${RETENTION_DAYS:-14}"

@@ -50,6 +50,7 @@ export interface AdminOrder {
   partner_id: string | null;
   partner_name: string | null;
   partner_phone: string | null;
+  delivery_id: string | null;
   cash_collected_paise: number | null;
   cash_handed_in_at: string | null;
   items: AdminOrderItem[];

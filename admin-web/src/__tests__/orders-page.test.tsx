@@ -26,6 +26,7 @@ const mockPendingOrder = {
   partner_id: null,
   partner_name: null,
   partner_phone: null,
+  delivery_id: null,
   cash_collected_paise: 0,
   cash_handed_in_at: null,
   items: [

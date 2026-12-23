@@ -5,7 +5,7 @@ set -euo pipefail
 # Usage: ./infra/verify-restore.sh /var/backups/green-bells/green_bells-YYYYMMDDTHHMMSSZ.sql.gz
 
 BACKUP_FILE="${1:?Pass path to .sql.gz backup file}"
-PG_CONTAINER="${PG_CONTAINER:-green-bells-postgres}"
+PG_CONTAINER="${PG_CONTAINER:-gb-app-postgres}"
 PG_USER="${POSTGRES_USER:-gb_app}"
 TMP_DB="gb_restore_check_$(date +%s)"
 

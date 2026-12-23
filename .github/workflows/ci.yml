@@ -35,7 +35,6 @@ jobs:
           PGPASSWORD: gb_ci_password
         run: |
           psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/migrations/001_initial_schema.sql
-          psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/migrations/002_add_delivery_id_to_admin_view.sql
           psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/seeds/001_seed.sql
           psql -h localhost -U gb_app -d green_bells -v ON_ERROR_STOP=1 -f backend/db/tests/001_schema_tests.sql
 
