@@ -33,8 +33,62 @@ export class NotificationsService {
       this.logger.log(`[DEV SMS] OTP for ${phone}: ${otp}`);
       return;
     }
-    // Plug MSG91 / Twilio / AWS SNS here in production.
-    this.logger.log(`SMS provider "${cfg.smsProvider}" dispatched OTP to ${phone}`);
+
+    if (cfg.smsProvider === "msg91") {
+      if (!cfg.msg91AuthKey || !cfg.msg91TemplateId) {
+        throw new Error("MSG91_AUTH_KEY and MSG91_TEMPLATE_ID are required when SMS_PROVIDER=msg91");
+      }
+      const mobileDigits = phone.replace(/^\+/, "");
+      const res = await fetch("https://control.msg91.com/api/v5/flow/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          authkey: cfg.msg91AuthKey,
+        },
+        body: JSON.stringify({
+          template_id: cfg.msg91TemplateId,
+          short_url: "0",
+          recipients: [{ mobiles: mobileDigits, otp }],
+        }),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`MSG91 SMS failed (${res.status}): ${text}`);
+      }
+      this.logger.log(`MSG91 OTP dispatched to ${phone}`);
+      return;
+    }
+
+    if (cfg.smsProvider === "twilio") {
+      if (!cfg.twilioAccountSid || !cfg.twilioAuthToken || !cfg.twilioFromNumber) {
+        throw new Error(
+          "TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, and TWILIO_FROM_NUMBER are required when SMS_PROVIDER=twilio",
+        );
+      }
+      const auth = Buffer.from(`${cfg.twilioAccountSid}:${cfg.twilioAuthToken}`).toString("base64");
+      const url = `https://api.twilio.com/2010-04-01/Accounts/${cfg.twilioAccountSid}/Messages.json`;
+      const body = new URLSearchParams({
+        From: cfg.twilioFromNumber,
+        To: phone,
+        Body: `Your Green Bells verification code is ${otp}. It expires in 5 minutes.`,
+      });
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Basic ${auth}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: body.toString(),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`Twilio SMS failed (${res.status}): ${text}`);
+      }
+      this.logger.log(`Twilio OTP dispatched to ${phone}`);
+      return;
+    }
+
+    throw new Error(`Unsupported SMS_PROVIDER: ${String(cfg.smsProvider)}`);
   }
 
   async notifyUserOrderEvent(params: {

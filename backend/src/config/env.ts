@@ -19,7 +19,12 @@ export interface AppConfig {
   razorpayKeySecret: string;
   razorpayWebhookSecret: string;
   firebaseServiceAccountJson: string;
-  smsProvider: string;
+  smsProvider: "console" | "msg91" | "twilio";
+  msg91AuthKey: string;
+  msg91TemplateId: string;
+  twilioAccountSid: string;
+  twilioAuthToken: string;
+  twilioFromNumber: string;
 }
 
 function required(name: string, fallback?: string): string {
@@ -53,6 +58,14 @@ export function loadConfig(): AppConfig {
     razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET ?? "",
     razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET ?? "",
     firebaseServiceAccountJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON ?? "",
-    smsProvider: process.env.SMS_PROVIDER ?? "console",
+    smsProvider: (process.env.SMS_PROVIDER ?? "console").toLowerCase() as
+      | "console"
+      | "msg91"
+      | "twilio",
+    msg91AuthKey: process.env.MSG91_AUTH_KEY ?? "",
+    msg91TemplateId: process.env.MSG91_TEMPLATE_ID ?? "",
+    twilioAccountSid: process.env.TWILIO_ACCOUNT_SID ?? "",
+    twilioAuthToken: process.env.TWILIO_AUTH_TOKEN ?? "",
+    twilioFromNumber: process.env.TWILIO_FROM_NUMBER ?? "",
   };
 }
