@@ -7,7 +7,7 @@
 | **Backend Unit** | `cd backend && npm test` | INR paise pricing & offers, ₹499 free-delivery rule, status transitions, cancel-before-packing cutoff, HMAC webhook verification, duplicate webhook guard, OTP & COD checks |
 | **Backend Live E2E** | `RUN_INTEGRATION_TESTS=1 npm test -- test/integration-e2e.spec.ts` | Real Postgres COD lifecycle, locked prices, cancel restore, Razorpay webhook replay idempotency |
 | **Admin Web** | `cd admin-web && npm test` | Paise formatting & `OrdersPage` "Not yet delivered" / "Delivered" auto-updating lists |
-| **Flutter Mobile** | `cd mobile && flutter test` | INR formatting, cancel cutoff, `ProductCard` widget, `PartnerCashSummary` unsettled COD |
+| **Flutter Mobile** | `cd mobile-shared && flutter test`, `cd customer-app && flutter test`, `cd partner-app && flutter test` | INR formatting, cancel cutoff, `ProductCard` widget, `PartnerCashSummary` unsettled COD |
 
 ## Failure & Edge-Case Matrix (from PRD page 6)
 - [ ] **Online payment fails:** Order stays `PLACED` (`payment_status = FAILED`); stock is **not** deducted; customer retries via `POST /payments/:orderId/retry`.

@@ -6,8 +6,8 @@ process.env.DATABASE_URL = "postgresql://test:test@localhost:5432/test";
 process.env.JWT_SECRET = "test-jwt-secret-must-be-long-enough-1234";
 process.env.OTP_HMAC_SECRET = "test-otp-secret";
 
-import { DeliveryService } from "../src/delivery/delivery.module";
-import { PaymentsService } from "../src/payments/payments.module";
+import { DeliveryService } from "../src/delivery/delivery.service";
+import { PaymentsService } from "../src/payments/payments.service";
 
 describe("Delivery OTP & COD verification", () => {
   const partner = { id: "p-1", role: "DELIVERY_PARTNER" as const, name: "Kiran", phone: "+919876500001", email: null };

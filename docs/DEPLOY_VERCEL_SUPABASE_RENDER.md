@@ -36,13 +36,13 @@
 - **Razorpay Webhook URL:** `https://green-bells-api.onrender.com/api/v1/payments/webhook` (`payment.captured`, `payment.failed`).
 - **Flutter Customer App:**
   ```bash
-  cd mobile
-  flutter build appbundle --release -t lib/main_customer.dart \
+  cd customer-app
+  flutter build appbundle --release \
     --dart-define=API_BASE_URL=https://green-bells-api.onrender.com/api/v1
   ```
 - **Flutter Delivery Partner App:**
   ```bash
-  cd mobile
-  flutter build appbundle --release -t lib/main_partner.dart \
+  cd partner-app
+  flutter build appbundle --release \
     --dart-define=API_BASE_URL=https://green-bells-api.onrender.com/api/v1
   ```

@@ -10,3 +10,5 @@ build/
 .flutter-plugins-dependencies
 .packages
 coverage/
+dump.rdb
+*.tsbuildinfo

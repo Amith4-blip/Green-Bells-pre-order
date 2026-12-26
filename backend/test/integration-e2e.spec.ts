@@ -12,10 +12,11 @@
  */
 import { BadRequestException, UnauthorizedException } from "@nestjs/common";
 import { DatabaseService } from "../src/database/database.service";
-import { OrdersService } from "../src/orders/orders.module";
-import { PaymentsService } from "../src/payments/payments.module";
-import { DeliveryService } from "../src/delivery/delivery.module";
-import { ReportsController } from "../src/reports/reports.module";
+import { OrdersService } from "../src/orders/orders.service";
+import { PaymentsService } from "../src/payments/payments.service";
+import { DeliveryService } from "../src/delivery/delivery.service";
+import { AdminOrdersService } from "../src/admin/orders/admin-orders.service";
+import { AdminOrdersController } from "../src/admin/orders/admin-orders.controller";
 import { hmacSha256Hex } from "../src/common/crypto.util";
 
 const RUN = process.env.RUN_INTEGRATION_TESTS === "1";
@@ -26,7 +27,7 @@ describeIfLive("Green Bells Live DB E2E Integration Suite", () => {
   let ordersSvc: OrdersService;
   let paymentsSvc: PaymentsService;
   let deliverySvc: DeliveryService;
-  let reportsCtrl: ReportsController;
+  let adminOrdersCtrl: AdminOrdersController;
 
   let customer: any;
   let partner: any;
@@ -43,7 +44,7 @@ describeIfLive("Green Bells Live DB E2E Integration Suite", () => {
     ordersSvc = new OrdersService(db, mockNotify);
     paymentsSvc = new PaymentsService(db, ordersSvc, mockNotify);
     deliverySvc = new DeliveryService(db, mockNotify);
-    reportsCtrl = new ReportsController(db, ordersSvc);
+    adminOrdersCtrl = new AdminOrdersController(new AdminOrdersService(db, ordersSvc));
 
     customer = (await db.query(`SELECT id, role, name, phone, email FROM users WHERE role = 'CUSTOMER' LIMIT 1`)).rows[0];
     partner = (await db.query(`SELECT id, role, name, phone, email FROM users WHERE role = 'DELIVERY_PARTNER' LIMIT 1`)).rows[0];
@@ -93,12 +94,12 @@ describeIfLive("Green Bells Live DB E2E Integration Suite", () => {
     expect(stillLockedPrice).toBe(lockedPrice);
 
     // Appears in Admin "Not yet delivered"
-    const pendingList = await reportsCtrl.listOrders("not_delivered");
+    const pendingList = await adminOrdersCtrl.listOrders("not_delivered");
     expect(pendingList.some((o: any) => o.id === orderId)).toBe(true);
 
     // Admin packs and assigns partner
-    await reportsCtrl.updateStatus(admin, orderId, { status: "PACKED" });
-    await reportsCtrl.assignPartner(admin, orderId, { partnerId: partner.id });
+    await adminOrdersCtrl.updateStatus(admin, orderId, { status: "PACKED" });
+    await adminOrdersCtrl.assignPartner(admin, orderId, { partnerId: partner.id });
 
     // Customer CANNOT cancel after packing
     await expect(ordersSvc.cancelOrder(customer, orderId, {})).rejects.toThrow(BadRequestException);
@@ -118,7 +119,7 @@ describeIfLive("Green Bells Live DB E2E Integration Suite", () => {
 
     // Valid OTP + exact COD cash completes and moves order to Delivered list as PAID
     await deliverySvc.completeDelivery(partner, orderId, { otp, cashCollectedPaise: expectedTotal });
-    const deliveredList = await reportsCtrl.listOrders("delivered");
+    const deliveredList = await adminOrdersCtrl.listOrders("delivered");
     const row = deliveredList.find((o: any) => o.id === orderId);
     expect(row).toBeDefined();
     expect(row!.is_paid).toBe(true);
@@ -144,7 +145,7 @@ describeIfLive("Green Bells Live DB E2E Integration Suite", () => {
     const totalPaise = Number(placed.order.total_paise);
 
     // Admin CANNOT manually confirm unpaid ONLINE order
-    await expect(reportsCtrl.updateStatus(admin, orderId, { status: "CONFIRMED" })).rejects.toThrow(BadRequestException);
+    await expect(adminOrdersCtrl.updateStatus(admin, orderId, { status: "CONFIRMED" })).rejects.toThrow(BadRequestException);
 
     // Attach fake gateway order ID for webhook lookup
     const gwOrderId = `order_test_${Date.now()}`;

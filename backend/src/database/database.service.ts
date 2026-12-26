@@ -1,6 +1,12 @@
 import { Global, Injectable, Module, OnModuleDestroy } from "@nestjs/common";
-import { Pool, PoolClient, QueryResult, QueryResultRow } from "pg";
+import { Pool, PoolClient, QueryResult, QueryResultRow, types } from "pg";
 import { loadConfig } from "../config/env";
+
+// Parse PostgreSQL BIGINT (int8) as JS numbers when safe (INR paise fits well within MAX_SAFE_INTEGER)
+types.setTypeParser(types.builtins.INT8, (val: string) => {
+  const num = Number(val);
+  return Number.isSafeInteger(num) ? num : val;
+});
 
 @Injectable()
 export class DatabaseService implements OnModuleDestroy {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { OrdersPage } from "../pages/OrdersPage";
+import { OrdersPage } from "../pages/orders/OrdersPage";
 
 const mockPendingOrder = {
   id: "o-1",

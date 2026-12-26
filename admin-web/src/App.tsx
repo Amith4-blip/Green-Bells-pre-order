@@ -13,13 +13,14 @@ import {
 } from "lucide-react";
 import { clearSession, getStoredUser, getToken } from "./lib/api";
 import type { AdminUser } from "./types";
-import { LoginPage } from "./pages/LoginPage";
-import { OrdersPage } from "./pages/OrdersPage";
-import { ProductsPage } from "./pages/ProductsPage";
-import { FarmersPage } from "./pages/FarmersPage";
-import { PartnersPage } from "./pages/PartnersPage";
-import { ReportsPage } from "./pages/ReportsPage";
-import { IssuesPage, SecurityPage } from "./pages/IssuesAndSecurityPage";
+import { LoginPage } from "./pages/login/LoginPage";
+import { OrdersPage } from "./pages/orders/OrdersPage";
+import { ProductsPage } from "./pages/products/ProductsPage";
+import { FarmersPage } from "./pages/farmers/FarmersPage";
+import { PartnersPage } from "./pages/partners/PartnersPage";
+import { ReportsPage } from "./pages/reports/ReportsPage";
+import { IssuesPage } from "./pages/issues/IssuesPage";
+import { SecurityPage } from "./pages/security/SecurityPage";
 
 const NAV_ITEMS = [
   { to: "/", label: "Orders", icon: ClipboardList },

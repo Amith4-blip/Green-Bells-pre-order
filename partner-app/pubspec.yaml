@@ -1,0 +1,23 @@
+name: green_bells_partner
+description: Green Bells delivery partner Flutter app for assigned deliveries and COD cash tracking.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  green_bells_shared:
+    path: ../mobile-shared
+  firebase_core: ^3.8.0
+  firebase_messaging: ^15.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

@@ -93,7 +93,15 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - working-directory: mobile
+      - working-directory: mobile-shared
+        run: |
+          flutter pub get
+          flutter test
+      - working-directory: customer-app
+        run: |
+          flutter pub get
+          flutter test
+      - working-directory: partner-app
         run: |
           flutter pub get
           flutter test

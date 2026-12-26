@@ -34,7 +34,7 @@ Sign in at `https://admin.greenbells.in` → **2FA & Logs** → enable TOTP 2FA 
 ## 4. Configure External Services
 - **Razorpay Webhook:** Set URL to `https://api.greenbells.in/api/v1/payments/webhook`, subscribe to `payment.captured` and `payment.failed`, and store the exact signing secret in `RAZORPAY_WEBHOOK_SECRET`.
 - **AWS S3 CORS (for Admin browser photo uploads):** Allow `PUT` from `https://admin.greenbells.in` with `Content-Type` header. Serve objects through CloudFront (`CDN_BASE_URL`).
-- **Firebase:** Add `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) in `mobile/` before release builds.
+- **Firebase:** Add `google-services.json` (Android) and `GoogleService-Info.plist` (iOS) in `customer-app/` and `partner-app/` before release builds.
 
 ## 5. Daily Backups & Restore Drills
 ```bash
@@ -47,13 +47,14 @@ Sign in at `https://admin.greenbells.in` → **2FA & Logs** → enable TOTP 2FA 
 
 ## 6. Flutter Mobile Release Builds
 ```bash
-cd mobile
 # Customer App (Android App Bundle)
-flutter build appbundle --release -t lib/main_customer.dart \
+cd customer-app
+flutter build appbundle --release \
   --dart-define=API_BASE_URL=https://api.greenbells.in/api/v1
 
 # Delivery Partner App (Android App Bundle)
-flutter build appbundle --release -t lib/main_partner.dart \
+cd ../partner-app
+flutter build appbundle --release \
   --dart-define=API_BASE_URL=https://api.greenbells.in/api/v1
 ```
 *(Use `flutter build ipa` on macOS for iOS App Store releases.)*
